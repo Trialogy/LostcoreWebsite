@@ -15,7 +15,7 @@ By default, the server binds only to `127.0.0.1`, so it is available on this lap
 
 Account records are stored in `data/users.enc`, encrypted with AES-256-GCM. Passwords are stored as scrypt hashes and are never saved as plain text. The encryption key is generated locally in `data/master.key`; keep this file private and back it up securely alongside the encrypted database. If the key is lost, the database cannot be decrypted. The `data/` directory is excluded from Git.
 
-Sign-up accepts an email address and a password of at least 12 characters. No email confirmation is sent because the app has no external connections. Sessions are held in memory and end when the server stops.
+New members choose a unique username, a unique whole-number member ID from 1 to 999999, and a password of at least 12 characters. Usernames ignore letter case for uniqueness. Passwords are stored as scrypt hashes. Existing email-based accounts can be converted from the sign-in screen by confirming the old email/password and choosing a username and member ID.
 
 ## Deploy to Vercel
 
@@ -29,9 +29,9 @@ Vercel serves the files in `public/` and runs the handlers in `api/` as serverle
    node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"
    ```
 
-4. Make sure the database integration supplies `DATABASE_URL` to the Production environment. Keep `APP_KEY` unchanged and private; it encrypts account profile data and protects the email lookup index.
+4. Leave the database variable prefix blank so Neon provides `DATABASE_URL`. Keep `APP_KEY` unchanged and private; it encrypts account profile data and protects the username lookup index.
 5. Redeploy from Vercel. The first API request creates the required tables. Vercel serves the custom domain over HTTPS; the sign-in cookies are marked Secure.
 
-The public account database lives in the connected PostgreSQL service, not on this laptop. Passwords remain scrypt hashes; names and email addresses are encrypted by the app before being written to the database. Vercel and the database provider still operate the hosting and storage infrastructure.
+The public account database lives in the connected PostgreSQL service, not on this laptop. Passwords remain scrypt hashes, and usernames/member IDs are encrypted in account profiles while unique indexes prevent duplicates. Existing email-based Neon rows are kept and gain new login fields when their owners convert their accounts. Vercel and the database provider still operate the hosting and storage infrastructure.
 
 Accounts registered on your laptop's local `server.mjs` are separate from Vercel accounts; they are not copied automatically. The `Dockerfile` remains available for a conventional container host with persistent disk storage instead.
