@@ -1,0 +1,10 @@
+{
+  "name": "lostcore",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lostcore private member portal",
+  "scripts": { "start": "node server.mjs" },
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "dependencies": { "pg": "^8.16.3" }
+}
