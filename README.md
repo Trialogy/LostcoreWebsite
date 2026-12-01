@@ -17,6 +17,18 @@ Account records are stored in `data/users.enc`, encrypted with AES-256-GCM. Pass
 
 Each member signs in with their username, unique whole-number member ID from 1 to 999999, and password. Usernames ignore letter case for uniqueness. Passwords are stored as scrypt hashes. There is no public signup or account-conversion screen.
 
+## Owner account console
+
+Open `/admin` to reach the owner console. The page itself is not a security boundary: the account APIs require a separate `ADMIN_KEY` stored only in the server environment. The owner key is exchanged for an HttpOnly, Secure, SameSite session cookie that expires after 12 hours. Login attempts are rate-limited. Account creation is never available through public member signup.
+
+Create a strong owner key on your computer with:
+
+```powershell
+node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"
+```
+
+In Vercel, add `ADMIN_KEY` under **Project Settings → Environment Variables** for Production, use a value different from `APP_KEY`, and redeploy. Keep it out of GitHub and never share it with members. For the local server, set `$env:ADMIN_KEY = 'paste-your-generated-key'` in PowerShell before running `node server.mjs`. Newly created accounts use the same username/member-number/password flow as member sign-in. The console displays the credentials once so you can copy and share them securely; only the password hash is sent to storage.
+
 ## Deploy to Vercel
 
 Vercel serves the files in `public/` and runs the handlers in `api/` as serverless functions. The local `server.mjs` is for running on your laptop; Vercel uses the API handlers instead.
