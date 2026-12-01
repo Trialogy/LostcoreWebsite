@@ -17,6 +17,12 @@ Account records are stored in `data/users.enc`, encrypted with AES-256-GCM. Pass
 
 Each member signs in with their username, unique whole-number member ID from 1 to 999999, and password. Usernames ignore letter case for uniqueness. Passwords are stored as scrypt hashes. There is no public signup or account-conversion screen.
 
+## Member app
+
+After sign-in, members get five tabs: Home, Chat, Tools, APIs, and Settings. Tools and APIs are marked as coming soon. Chat currently provides one shared member lounge; it stores messages in Neon and refreshes the feed about every three seconds. The message field and database have no character-count limit; the API accepts a request payload up to 4 MiB. Emoji insertion is local Unicode, and message text is rendered as text rather than markup.
+
+Members can edit a display name, 350-character bio, avatar, banner, and one of four grayscale profile effects. PNG, JPEG, and WebP images are validated, encrypted with a key derived from `APP_KEY`, and stored in the connected PostgreSQL database. Avatar images are served only to signed-in members. In local mode, profile information, images, and messages are saved inside the encrypted `data/users.enc` file.
+
 ## Owner account console
 
 Open `/admin` to reach the owner console. The page itself is not a security boundary: the account APIs require a separate `ADMIN_KEY` stored only in the server environment. The owner key is exchanged for an HttpOnly, Secure, SameSite session cookie that expires after 12 hours. Login attempts are rate-limited. Account creation is never available through public member signup.
