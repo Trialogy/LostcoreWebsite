@@ -1,0 +1,8 @@
+{
+  "name": "lostcore-local",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-first Lostcore sign-in experience",
+  "scripts": { "start": "node server.mjs" },
+  "engines": { "node": ">=20" }
+}
