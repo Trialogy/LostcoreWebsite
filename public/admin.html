@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Lostcore — Owner Access</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <main class="admin-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Lostcore home"><span class="brand-seal">L<span>.</span></span><span class="brand-word">LOSTCORE<small>OWNER CONSOLE</small></span></a>
+      <div class="top-status"><span class="status-dot"></span> RESTRICTED ACCESS <span class="top-divider">/</span> OWNER ONLY</div>
+    </header>
+
+    <section id="owner-login" class="admin-login">
+      <div class="admin-aside"><div class="eyebrow"><span class="eyebrow-line"></span> CONTROL ROOM <span class="eyebrow-slash">/</span> 00</div><h1>Private access.<br><span>By design.</span></h1><p>This console is reserved for the Lostcore owner. Authenticate to provision member accounts.</p><div class="admin-seal">L.</div><span class="admin-aside-note">AUTHORIZED OWNER ONLY<br>SESSIONS EXPIRE AFTER 12 HOURS</span></div>
+      <form id="owner-login-form" class="auth-card admin-card" novalidate>
+        <div class="card-topline"><div class="card-eyebrow">LOSTCORE <span>/</span> OWNER CONSOLE</div><span class="card-reference">AUTH. 00</span></div>
+        <div class="card-heading"><h2>Owner<br><em>verification.</em></h2><p>Enter your private owner key.</p></div>
+        <label class="field"><span class="field-label">OWNER KEY</span><span class="input-wrap"><span class="input-icon">••</span><input id="owner-key" type="password" autocomplete="current-password" placeholder="Enter your owner key" required><button class="show-password" data-target="owner-key" type="button" aria-label="Show owner key">SHOW</button></span></label>
+        <div id="owner-login-notice" class="notice" role="status" aria-live="polite"></div>
+        <button class="submit-button" type="submit"><span>Verify owner access</span><span class="button-arrow">→</span></button>
+        <div class="card-privacy"><span class="lock-icon">L.</span><span>SERVER VERIFIED<br><b>Never saved in browser storage.</b></span><span class="privacy-mark">OWNER<br>ONLY</span></div>
+      </form>
+    </section>
+
+    <section id="owner-panel" class="owner-panel" hidden>
+      <div class="owner-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> OWNER CONSOLE <span class="eyebrow-slash">/</span> MEMBER ACCESS</div><h1>Create a member<br><span>account.</span></h1><p>Issue a unique username, member number, and password. Passwords are hashed before storage.</p></div><div class="owner-stamp"><span>LC</span><b>ADMINISTRATIVE<br>ACCESS GRANTED</b><i></i></div></div>
+      <div class="admin-workspace">
+        <div class="admin-form-intro"><span class="workspace-number">PROVISIONING / 01</span><h2>New member record</h2><p>Choose the credentials you’ll share with this member. The password is shown once after account creation.</p></div>
+        <form id="create-user-form" class="create-user-form" novalidate>
+          <label class="field"><span class="field-label">USERNAME</span><span class="input-wrap"><span class="input-icon">@</span><input id="new-username" name="username" type="text" autocomplete="off" placeholder="3–24 characters" minlength="3" maxlength="24" required></span><span class="field-hint">Letters, numbers, periods, underscores, and hyphens.</span></label>
+          <label class="field"><span class="field-label">MEMBER NUMBER <span class="field-label-note">1—999999 / MUST BE UNIQUE</span></span><span class="input-wrap"><span class="input-icon">#</span><input id="new-account-number" name="accountNumber" type="number" inputmode="numeric" min="1" max="999999" step="1" placeholder="Choose a number" required></span></label>
+          <label class="field"><span class="field-label">INITIAL PASSWORD</span><span class="input-wrap"><span class="input-icon">••</span><input id="new-password" name="password" type="password" autocomplete="new-password" placeholder="At least 12 characters" minlength="12" required><button class="show-password" data-target="new-password" type="button" aria-label="Show initial password">SHOW</button></span></label>
+          <label class="field"><span class="field-label">CONFIRM PASSWORD</span><span class="input-wrap"><span class="input-icon">••</span><input id="confirm-password" type="password" autocomplete="new-password" placeholder="Re-enter the password" required></span></label>
+          <div id="create-notice" class="notice" role="status" aria-live="polite"></div>
+          <button id="create-user-button" class="submit-button" type="submit"><span>Create member account</span><span class="button-arrow">→</span></button>
+        </form>
+        <section id="created-record" class="created-record" hidden aria-live="polite">
+          <div class="created-heading"><span class="created-mark">✓</span><div><b>ACCOUNT CREATED</b><span>Copy and share these credentials securely.</span></div><button id="dismiss-record" type="button" aria-label="Dismiss credentials">×</button></div>
+          <dl><div><dt>USERNAME</dt><dd id="created-username"></dd></div><div><dt>MEMBER NUMBER</dt><dd id="created-number"></dd></div><div><dt>INITIAL PASSWORD</dt><dd id="created-password"></dd></div></dl>
+          <button id="copy-credentials" class="copy-credentials" type="button">COPY CREDENTIALS <span>▣</span></button>
+        </section>
+      </div>
+      <div class="owner-footer"><span>LOSTCORE / PRIVATE OFFICE</span><span>ACCOUNT DATA IS ENCRYPTED AT REST</span><button id="owner-logout" type="button">End owner session <span>→</span></button></div>
+    </section>
+
+    <footer class="footer"><span>© LOSTCORE 2026</span><span class="footer-center">OWNER CONSOLE <i></i> PRIVATE</span><span>NO PUBLIC ACCOUNT CREATION</span></footer>
+  </main>
+</body>
+</html>

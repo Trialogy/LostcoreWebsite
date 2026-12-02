@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/api/admin-login", "destination": "/api/admin?route=login" },
+    { "source": "/api/admin-logout", "destination": "/api/admin?route=logout" },
+    { "source": "/api/admin-session", "destination": "/api/admin?route=session" },
+    { "source": "/api/admin-users", "destination": "/api/admin?route=users" }
+  ]
+}
