@@ -25,6 +25,8 @@ Members can edit a display name, short status, pronouns, 350-character bio, avat
 
 Chat has three member channels: `Chat`, `Plan`, and `Photos`. The Photos channel accepts compressed image posts; image bytes are encrypted in the database and served through an authenticated endpoint. The emoji picker supports categories, scrolling, and search. Chat refreshes frequently and inserts a successful send immediately into the conversation.
 
+Messages can be replied to, edited, deleted, copied, linked, and reacted to. Edits and deletes are checked against the signed-in member on the server; deletion leaves a content-free tombstone so active clients sync the removal. Reactions are persisted per member and included in chat refreshes.
+
 ## Owner account console
 
 Open `/admin` to reach the owner console. The page itself is not a security boundary: the account APIs require a separate `ADMIN_KEY` stored only in the server environment. The owner key is exchanged for an HttpOnly, Secure, SameSite session cookie that expires after 12 hours. Login attempts are rate-limited. Account creation is never available through public member signup.
